@@ -1,0 +1,27 @@
+; XenonFin Phase 2 example configuration.
+;
+; Copy this file next to XenonFin.xex on the console and rename it to
+; jellyfin.ini (same folder as the XEX, i.e. game:\jellyfin.ini).
+; The real jellyfin.ini is gitignored and must never be committed.
+;
+; Only plain HTTP is supported. HTTPS is rejected because the console build
+; has no TLS library. Use the server's LAN address, not a public hostname.
+
+; Replace with your Jellyfin server address (192.0.2.10 is a placeholder).
+server=http://192.0.2.10:8096
+username=your-jellyfin-user
+password=your-jellyfin-password
+
+; Optional: TCP connect timeout in milliseconds. Default 10000; values
+; outside 1000-30000 are clamped. The effective value is logged, and the
+; Phase 2.1 probes reuse it when probe.ini has no timeout_ms.
+; connect_timeout_ms=10000
+
+; Notes:
+;  - server may include a path prefix if Jellyfin runs behind a reverse proxy,
+;    for example http://192.0.2.10:8096/jellyfin ; omit a trailing slash.
+;  - username and password are read into memory only; neither is ever logged.
+;  - if the server URL is wrong, the screen shows ERROR: BAD SERVER URL or
+;    ERROR: CONNECT FAILED with the socket error number in the log.
+;  - a UTF-8 BOM from Notepad, CRLF line endings, spaces around '=', comments
+;    with ';' or '#' and mixed-case keys are all accepted.

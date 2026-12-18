@@ -1,0 +1,111 @@
+# Visual Studio / MSBuild artifacts
+ipch/
+*.ipch
+*.ncb
+*.sdf
+*.suo
+*.opensdf
+*.user
+*.aps
+*.pch
+*.obj
+*.tlog
+*.lastbuildstate
+*.log
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.xdb
+*.xex
+*.exe
+*.dll
+*.lib
+
+# Build output directories
+XenonFin/Debug/
+XenonFin/Release/
+XenonFin/Profile/
+XenonFin/Profile_FastCap/
+XenonFin/CodeAnalysis/
+probes/*/build/
+
+# The XDK is installed outside the repo and must never be copied in.
+SDK/
+XEDK/
+*.xdk
+
+# Local tools (XexTool, helper binaries, console harness, captures) are not
+# part of the repo. Only the asset/build helpers below are committed.
+tools/*
+# jellyfin360 upstream helper scripts were never vendored
+third_party/jellyfin360/tools/
+!tools/fontbake/
+tools/fontbake/*
+!tools/fontbake/bake.ps1
+!tools/fontbake/fontbake.c
+!tools/uibake/
+tools/uibake/*
+!tools/uibake/bake_ui.ps1
+!tools/bake_fonts.ps1
+!tools/gen_theme.ps1
+!tools/tga2png.ps1
+!tools/ui_preview.ps1
+
+# Local secrets (never commit Jellyfin credentials)
+secrets.*
+secrets/
+credentials.*
+credentials/
+config.local.*
+settings.local.*
+.env
+
+# User settings written on the console (never commit)
+xenonfin.ini
+jellyfin.ini
+probe.ini
+xavtest.ini
+decode.ini
+player.ini
+
+# Read-only third-party reference clones (code we use is committed elsewhere)
+third_party/reference/
+
+test_player.cpp
+
+third_party/*/build/
+third_party/*/Release/
+third_party/*/Debug/
+
+# User-provided reference screenshots (study only, never shipped)
+docs/ui_reference/
+
+# Private user-supplied assets and CRT photos (never committed)
+private_assets/
+docs/bug_reports/
+build/private/
+
+
+# Generated UI font packs (tools/fontbake/bake.ps1)
+build/fonts/
+
+# Private docs: hardware captures with Convection/SDK art, private asset catalogue
+docs/private/
+
+# Private dev notes and agent rules (console IPs, local paths): local only
+AGENTS.md
+NOTES.md
+docs/HANDOFF.md
+
+# Old duplicate FFmpeg tree (probes now use third_party/jellyfin360/external/ffmpeg360)
+third_party/ffmpeg360/
+
+# Early spike probes and the old player project (local history only)
+probes/*
+!probes/xenonfin_player/
+probes/xenonfin_player/XenonFinPlayer.vcxproj
+player.ini.example
+
+# Release zips (attach to a GitHub release, never commit)
+dist/

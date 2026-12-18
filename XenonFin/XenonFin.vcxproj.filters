@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Platform">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Platform\Xbox 360">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="API">
+      <UniqueIdentifier>{A1111111-1111-1111-1111-111111111111}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{B2222222-2222-2222-2222-222222222222}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ReadMe.txt" />
+    <None Include="src\api\README.md">
+      <Filter>API</Filter>
+    </None>
+    <None Include="src\ui\README.md">
+      <Filter>UI</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\api\config_text.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="src\api\http_message.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="src\api\jellyfin.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="src\api\json.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="src\api\net_address.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="src\platform\xbox\input.h">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\platform\xbox\jellyfin_file.h">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\platform\xbox\net_http.h">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\platform\xbox\net_job.h">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\platform\xbox\renderer.h">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\platform\xbox\settings_file.h">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\platform\xbox\xlog.h">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\calibration_state.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\font5x7.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\safe_rect.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\screen_model.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\settings_text.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\api\config_text.cpp">
+      <Filter>API</Filter>
+    </ClCompile>
+    <ClCompile Include="src\api\http_message.cpp">
+      <Filter>API</Filter>
+    </ClCompile>
+    <ClCompile Include="src\api\jellyfin.cpp">
+      <Filter>API</Filter>
+    </ClCompile>
+    <ClCompile Include="src\api\json.cpp">
+      <Filter>API</Filter>
+    </ClCompile>
+    <ClCompile Include="src\api\net_address.cpp">
+      <Filter>API</Filter>
+    </ClCompile>
+    <ClCompile Include="src\platform\xbox\input.cpp">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\platform\xbox\jellyfin_file.cpp">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\platform\xbox\main.cpp">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\platform\xbox\net_http.cpp">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\platform\xbox\net_job.cpp">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\platform\xbox\renderer.cpp">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\platform\xbox\settings_file.cpp">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\platform\xbox\xlog.cpp">
+      <Filter>Platform\Xbox 360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\calibration_screen.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\calibration_state.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\font5x7.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\hello_screen.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\library_screen.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\safe_rect.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\screen_build.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\settings_text.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

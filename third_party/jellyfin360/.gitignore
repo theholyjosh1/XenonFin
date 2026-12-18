@@ -1,0 +1,30 @@
+build/
+external/AtgFramework/Debug/
+external/AtgFramework/Release/
+*.user
+*.suo
+*.sdf
+*.opensdf
+ipch/
+screenshots/
+jellyfin360.log
+# Contains the server password, if used
+jellyfin.ini
+
+# FFmpeg library build output
+external/ffmpeg360/vcproj/**/Xbox 360/
+external/ffmpeg360/vcproj/**/Win32/
+*.idb
+*.obj
+*.tlog
+
+
+# Visual Studio build output anywhere
+**/Release/
+**/Debug/
+*.pdb
+*.lastbuildstate
+*.cache
+
+# Mac test build + jftool session
+build/mac/
