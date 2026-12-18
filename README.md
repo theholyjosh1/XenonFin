@@ -7,47 +7,38 @@
 [![Jellyfin 10.9+](https://img.shields.io/badge/Jellyfin-10.9%2B-AA5CC3)](https://jellyfin.org)
 ![Language: C++](https://img.shields.io/badge/language-C%2B%2B-00599C)
 
-A [Jellyfin](https://jellyfin.org) client for modded (RGH/JTAG) Xbox 360
-consoles, with a dashboard-style interface at 640x480 (4:3). Browse your
-libraries with the controller or the media remote, resume where you left off,
-and play video on the console; your Jellyfin server converts anything the
-console cannot decode to H.264/AAC.
+XenonFin is a jellyfin client for modded Xbox 360 consoles, that's themed to match the look of the old NXE dashboards. It is currently only built for 4:3 displays (640x480). If 16:9 support is desired, I can implement it in a future release. You can navigate the menus with either the 360 controller, or the 360 media remote. It supports video playback, music, and jellyfin's Live TV function. Your jellyfin server transcodes anything the console can't decode itself, so transcoding is **required.**
 
 XenonFin is built on [jellyfin360](https://github.com/hamishakl/jellyfin360)
 (GPLv3) and its FFmpeg 0.6 player for Xbox 360. It is not affiliated with
 Microsoft or the Jellyfin project.
 
-**Status: early, tested on one console and one server.** Expect rough edges.
+**Status**: Tested on one RGH console and one jellyfin server. If you have success do let me know in #1. 
 
 ## Features
 
-- Sign in on the console: server address (or LAN discovery), user name and
-  password, or **Quick Connect** (approve the code from any Jellyfin app).
+- Sign in: Enter your server address, or use built-in LAN discovery (searches LAN for jellyfin servers) once entered, use username and password or Quick Connect.
 - Home rows: Continue Watching, libraries, series, seasons, episodes, movie
-  details; audio and subtitle choice before playback.
-- Playback through a server transcode: resume, seek, pause, volume, display
-  modes (letterbox / stretch / zoom), playback reporting to the dashboard.
+  details, audio track and subtitle settings have to be configured in the video details page before playing.
+- Resume, seek, pause, volume, display modes for 16:9 content on 4:3 display (letterbox / stretch / zoom), are all implemented.
 - Optional Live TV and Music rows (Options > Library Options).
-- Dashboard support: Send message shows an Xbox pop-up; Pause / Play / Stop
-  from the dashboard control the console.
+- Jellyfin dashboard support: Send message to client feature on jellyfin shows as notification popup, play, pause, stop controls from jellyfin dashboard also work.
 - If the server rejects the saved sign-in (expired or revoked), the login
   page opens again.
 
 ## Requirements
 
-- An Xbox 360 that can run unsigned code (RGH/JTAG) and a launcher such as
-  Aurora, FreeStyle Dash or XeXMenu.
-- Jellyfin **10.9 or newer**, reachable over plain `http://` on your local
-  network, with transcoding working (the console asks for H.264/AAC).
-- To build: Visual Studio 2010 and the Xbox 360 SDK (XDK). The SDK is not
-  included and is not redistributable.
+- A modded 360 that can run unsigned code (launch from a launcher such as XeXMenu, Aurora, or FSD)
+- Jellyfin **10.9 or newer**, exposed over plain `http://` on your local
+  network, with **transcoding enabled.**
+- Build with Visual Studio 2010 and the Xbox 360 SDK (XDK). The SDK is not
+  included due to legal reasons. Make sure *not* to search a site that rhymes with Linternet Barchive in case you accidentally come across it.
 
 ## Install
 
-1. Download the release zip (or build it yourself, below) and copy its
-   `XenonFin` folder to the console, for example `Hdd1:\Apps\XenonFin`.
-   It holds `default.xex` (the dashboard-style UI), `XenonFin_NOUI.xex`
-   (a plain text interface), `lato.xfp` and three `lato_*_l8.bin` font files.
+1. Download the release zip or build it yourself and copy its
+   `XenonFin` folder to the console, for example in an organised
+   spot like `Hdd1:\Apps\XenonFin`. It contains `default.xex` (the default one) and`XenonFin_NOUI.xex`  (a variant with no UI) `lato.xfp` and three `lato_*_l8.bin` font files.
 2. Start `default.xex`. The login page asks for your server and account.
    Optionally copy `jellyfin.ini.example` to `jellyfin.ini` in the same
    folder and fill it in to skip the login page.
@@ -57,8 +48,8 @@ To build the same files yourself, copy
 `XenonFin_NOUI.xex`, `build\fonts\lato.xfp` (from
 `tools\fontbake\bake.ps1`) and `docs\ui_assets\glyphs\lato_*_l8.bin`.
 
-XenonFin writes `auth.ini` (sign-in token), `jellyfin.ini`, `xenonfin.ini`
-(options) and `xenonfin.log` next to the XEX. Delete `auth.ini` to forget
+XenonFin writes `auth.ini` for sign-in token, `jellyfin.ini`, `xenonfin.ini`
+(config) and `xenonfin.log` next to the XEX. Delete `auth.ini` to forget
 the sign-in.
 
 ## Controls
@@ -80,14 +71,9 @@ powershell -ExecutionPolicy Bypass -File tools\fontbake\bake.ps1
 
 `third_party\jellyfin360\XenonFin_NOUI.vcxproj` builds a text-only variant.
 
-### Private assets (optional, never shared)
+### # AI use in this project
 
-`xenonfin.ini` key `font_family=convection` switches to Microsoft's
-Convection font if you bake it yourself from files you own into
-`build/private/` (see `tools/fontbake/bake.ps1` and
-`tools/uibake/bake_ui.ps1`). The default, and the only setting for any
-build you share, is `font_family=lato` with procedural button icons. See
-[docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
+Claude among other models were used in this project. If you have a problem with that, then don't use it! If you want to kick up a fuss about AI slop, save it I really dont care.
 
 ## Licence
 
